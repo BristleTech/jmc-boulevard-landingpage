@@ -1,0 +1,25 @@
+{
+  "name": "jmc-boulevard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "export": "node -e \"process.env.STATIC_EXPORT='1';const x=require('child_process').execSync;x('npx next build --webpack',{stdio:'inherit'});x('node scripts/relativize-export.mjs',{stdio:'inherit'})\"",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@next/swc-wasm-nodejs": "^16.5.3",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

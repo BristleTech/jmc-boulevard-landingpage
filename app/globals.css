@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", serif;
+  --font-sans: var(--font-manrope), "Manrope", sans-serif;
+
+  --color-ink: #17181b;
+  --color-cream: #f5f0e8;
+  --color-gold: #c9a46a;
+  --color-gold-light: #e2c48f;
+  --color-bronze: #7e5f2c;
+  --color-text: #1e1f22;
+  --color-muted: #5e5b55;
+  --color-dark: #3a3530;
+  --color-sand: #e6ded0;
+  --color-line: #e2d8c8;
+  --color-tan: #d9c7a6;
+  --color-beige: #e3d2b4;
+  --color-border: #cfc6b6;
+  --color-stone: #bdb7ac;
+  --color-mist: #dcd6cb;
+  --color-pale: #e4ded3;
+  --color-field: #fbf9f5;
+  --color-card: #fffdf9;
+  --color-paper: #faf7f1;
+  --color-champagne: #f6eedf;
+  --color-plan: #eceae3;
+  --color-whatsapp: #1f7a4d;
+  --color-required: #b0413e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 76px;
+}
+
+/* Default link colours live in the base layer so Tailwind utilities on
+   buttons/links (text-ink, hover:text-ink, ...) always take precedence. */
+@layer base {
+  a {
+    color: var(--color-gold);
+  }
+  a:hover {
+    color: var(--color-gold-light);
+  }
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8a857b;
+}
+
+/* Form field focus ring */
+.fx:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(201, 164, 106, 0.22);
+}
+
+/* Lift on hover for primary call-to-action blocks */
+.cta {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(23, 24, 27, 0.25);
+}
+
+/* Photo cards (amenities + gallery) */
+.am-img {
+  transition: transform 0.5s ease;
+}
+.am-card {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.am-card:hover {
+  box-shadow: 0 18px 40px rgba(23, 24, 27, 0.12);
+  transform: translateY(-4px);
+}
+.am-card:hover .am-img {
+  transform: scale(1.06);
+}
+.am-zoom {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.am-card:hover .am-zoom,
+.am-card:focus-visible .am-zoom {
+  opacity: 1;
+}
+
+/* Horizontal scrolling rows */
+.row3 {
+  grid-auto-columns: calc((100% - 44px) / 3);
+}
+.row4 {
+  grid-auto-columns: calc((100% - 54px) / 4);
+}
+@media (max-width: 900px) {
+  .row3,
+  .row4 {
+    grid-auto-columns: calc((100% - 18px) / 2);
+  }
+}
+@media (max-width: 600px) {
+  .row3,
+  .row4 {
+    grid-auto-columns: 85%;
+  }
+}
+.hscroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold) var(--color-sand);
+}
+.hscroll::-webkit-scrollbar {
+  height: 6px;
+}
+.hscroll::-webkit-scrollbar-track {
+  background: var(--color-sand);
+  border-radius: 3px;
+}
+.hscroll::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cta,
+  .am-img,
+  .am-card,
+  .am-zoom {
+    transition: none;
+  }
+  .cta:hover,
+  .am-card:hover,
+  .am-card:hover .am-img {
+    transform: none;
+  }
+}
