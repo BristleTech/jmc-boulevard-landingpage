@@ -13,12 +13,12 @@ export default function Gallery() {
   const rowRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section id="gallery" className="relative bg-cream px-6 pt-[30px] pb-20">
+    <section id="gallery" className="relative bg-cream px-5 pt-[30px] pb-16 sm:px-6 sm:pb-20">
       <div className="mx-auto flex max-w-[1180px] flex-col gap-[26px]">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
             <p className="m-0 text-[11px] font-semibold tracking-[0.28em] text-bronze">INSIDE JMC BOULEVARD</p>
-            <h2 className="m-0 font-serif text-[42px] leading-[1.1] font-medium">Our Gallery</h2>
+            <h2 className="m-0 font-serif text-[clamp(32px,5.5vw,42px)] leading-[1.1] font-medium">Our Gallery</h2>
             <span className="text-sm text-muted">{GALLERY.length} photos · click any photo to view it full size</span>
           </div>
           <div className="flex items-center gap-3">

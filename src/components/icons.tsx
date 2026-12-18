@@ -51,6 +51,11 @@ export const Close = (p: IconProps) => (
     <path d="M6 6l12 12M18 6L6 18" />
   </Icon>
 );
+export const Menu = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </Icon>
+);
 export const ZoomIn = (p: IconProps) => (
   <Icon {...p}>
     <circle cx="11" cy="11" r="7" />

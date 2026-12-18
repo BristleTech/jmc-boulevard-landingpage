@@ -12,10 +12,10 @@ const FACTS: { icon: ReactNode; label: string; value: string }[] = [
 
 export default function About() {
   return (
-    <section id="about" className="relative bg-cream px-6 pt-14 pb-20">
-      <div className="mx-auto flex max-w-[1100px] flex-wrap items-center gap-16">
+    <section id="about" className="relative bg-cream px-5 pt-12 pb-16 sm:px-6 sm:pt-14 sm:pb-20">
+      <div className="mx-auto flex max-w-[1100px] flex-wrap items-center gap-10 lg:gap-16">
         {/* Photo collage */}
-        <div className="relative min-w-0 flex-[1_1_440px] pb-14">
+        <div className="relative min-w-0 flex-[1_1_440px] pb-10 sm:pb-14">
           <div
             role="img"
             aria-label="Aerial drone view of the JMC Boulevard layout"
@@ -28,8 +28,8 @@ export default function About() {
             className="absolute bottom-0 left-0 aspect-[4/3] w-[48%] rounded-xl border-[6px] border-cream bg-[#24301F] bg-cover bg-center shadow-[0_16px_36px_rgba(23,24,27,0.18)]"
             style={{ backgroundImage: `url(${PHOTO_GATE})` }}
           />
-          <div className="absolute right-[18px] bottom-[26px] flex items-center gap-3.5 rounded-xl border border-gold/40 bg-ink px-5 py-4 text-cream">
-            <span className="font-serif text-[44px] leading-none text-gold">
+          <div className="absolute right-2 bottom-3 flex items-center gap-2.5 rounded-xl border border-gold/40 bg-ink px-3.5 py-3 text-cream sm:right-[18px] sm:bottom-[26px] sm:gap-3.5 sm:px-5 sm:py-4">
+            <span className="font-serif text-[34px] leading-none text-gold sm:text-[44px]">
               600<span className="text-[26px]">+</span>
             </span>
             <span className="text-xs leading-[1.45] text-mist">
@@ -46,7 +46,7 @@ export default function About() {
             <span className="h-px w-9 bg-bronze" />
             ABOUT THE PROJECT
           </p>
-          <h2 className="m-0 font-serif text-[46px] leading-[1.06] font-medium">
+          <h2 className="m-0 font-serif text-[clamp(34px,6vw,46px)] leading-[1.06] font-medium">
             An Address Built
             <br />
             for <span className="text-bronze">Generations</span>
@@ -60,7 +60,7 @@ export default function About() {
             Since 2022, Shri Gurukeshav Projects has focused on one thing: plotted layouts with clear documentation,
             real road access and locations families can actually picture living in.
           </p>
-          <div className="grid grid-cols-2 gap-3 pt-1">
+          <div className="grid grid-cols-1 gap-3 pt-1 min-[420px]:grid-cols-2">
             {FACTS.map((f) => (
               <div
                 key={f.label}

@@ -100,11 +100,16 @@ export function ScrollButtons({ label, onLeft, onRight }: { label: string; onLef
 }
 
 /** Shri Gurukeshav Projects logo on a light badge matching the logo's own background. */
-export function CompanyLogo({ height }: { height: number }) {
+export function CompanyLogo({ height, className }: { height?: number; className?: string }) {
   return (
     <span className="inline-flex shrink-0 rounded-lg bg-[#F7F7F7] p-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.25)]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={COMPANY_LOGO} alt="Shri Gurukeshav Projects" style={{ height, width: "auto" }} className="block" />
+      <img
+        src={COMPANY_LOGO}
+        alt="Shri Gurukeshav Projects"
+        style={height ? { height, width: "auto" } : undefined}
+        className={`block w-auto ${className ?? ""}`}
+      />
     </span>
   );
 }

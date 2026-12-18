@@ -42,6 +42,12 @@ section[id],
 footer[id] {
   scroll-margin-top: 76px;
 }
+@media (max-width: 639px) {
+  section[id],
+  footer[id] {
+    scroll-margin-top: 64px;
+  }
+}
 
 /* Default link colours live in the base layer so Tailwind utilities on
    buttons/links (text-ink, hover:text-ink, ...) always take precedence. */
