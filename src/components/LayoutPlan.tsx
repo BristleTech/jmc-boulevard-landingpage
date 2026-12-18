@@ -11,11 +11,11 @@ export default function LayoutPlan() {
   const [big, setBig] = useState(false);
 
   return (
-    <section id="plan" className="relative bg-cream px-6 pb-16">
+    <section id="plan" className="relative bg-cream px-5 pb-14 sm:px-6 sm:pb-16">
       {big ? (
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-3.5 rounded-[10px] border border-sand bg-plan p-4">
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-3.5 rounded-[10px] border border-sand bg-plan p-3 sm:p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="font-serif text-[26px] font-semibold">JMC Boulevard Layout Plan</span>
+            <span className="font-serif text-[22px] font-semibold sm:text-[26px]">JMC Boulevard Layout Plan</span>
             <span className="flex flex-wrap gap-2.5">
               <a
                 href={LAYOUT_PLAN_SRC}
@@ -38,7 +38,7 @@ export default function LayoutPlan() {
         </div>
       ) : (
         <div className="mx-auto flex max-w-[1200px] flex-wrap overflow-hidden rounded-[10px] border border-sand bg-[#FCFBF7]">
-          <div className="flex min-w-0 flex-[1_1_560px] flex-col items-start bg-plan px-4 pt-4">
+          <div className="flex min-w-0 flex-[1_1_560px] flex-col items-start bg-plan px-3 pt-3 sm:px-4 sm:pt-4">
             <button
               type="button"
               onClick={() => setBig(true)}
@@ -60,10 +60,10 @@ export default function LayoutPlan() {
               Layout Plan · Click to enlarge
             </button>
           </div>
-          <div className="box-border flex min-w-0 flex-[1_1_380px] flex-col justify-center gap-[18px] px-11 py-12">
+          <div className="box-border flex min-w-0 flex-[1_1_380px] flex-col justify-center gap-[18px] px-5 py-8 sm:px-8 sm:py-10 lg:px-11 lg:py-12">
             <p className="m-0 text-[13px] font-bold tracking-[0.26em] text-bronze">LAYOUT PLAN</p>
-            <h2 className="m-0 font-serif text-[44px] leading-[1.08] font-medium">Explore the Layout Plan</h2>
-            <p className="m-0 text-base leading-[1.85] text-muted">
+            <h2 className="m-0 font-serif text-[clamp(32px,5.5vw,44px)] leading-[1.08] font-medium">Explore the Layout Plan</h2>
+            <p className="m-0 text-[15px] leading-[1.8] text-muted sm:text-base">
               JMC Boulevard has 35 plots in a Municipal-approved layout at Lakshmi Nagar, Chittoor, with 8 available
               now. Plot sizes and prices are shared on request. Download the layout plan to see every plot number.
             </p>
@@ -85,7 +85,7 @@ export default function LayoutPlan() {
               <a
                 href={LAYOUT_PLAN_SRC}
                 download={DOWNLOAD_NAME}
-                className="inline-flex min-h-14 items-center gap-3 rounded bg-ink px-7 text-base font-bold text-cream no-underline hover:text-cream"
+                className="inline-flex min-h-14 items-center gap-3 rounded bg-ink px-5 text-[15px] sm:px-7 sm:text-base font-bold text-cream no-underline hover:text-cream"
               >
                 <Download />
                 Download Layout Plan

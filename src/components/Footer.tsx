@@ -14,14 +14,14 @@ export default function Footer() {
   return (
     <footer
       id="footer"
-      className="relative overflow-hidden px-6 pt-20 text-cream"
+      className="relative overflow-hidden px-5 pt-20 text-cream sm:px-6"
       style={{ background: "linear-gradient(180deg, #F5F0E8 0, #F5F0E8 8px, #17181B 8px)" }}
     >
       <Wave position="top" />
-      <div className="relative z-[4] mx-auto grid max-w-[1060px] grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-y-8 pb-9 md:gap-y-0">
-        <div className="flex flex-col gap-2.5 py-1 md:border-r md:border-cream/[0.18] md:pr-9">
-          <span className="font-serif text-[40px] leading-[1.05]">Let’s Build</span>
-          <span className="font-serif text-[34px] leading-[1.05] text-gold">Your Legacy Together</span>
+      <div className="relative z-[4] mx-auto grid max-w-[1060px] grid-cols-1 gap-y-8 pb-9 text-center md:grid-cols-3 md:gap-y-0 md:text-left">
+        <div className="flex flex-col items-center gap-2.5 py-1 md:items-start md:border-r md:border-cream/[0.18] md:pr-6 lg:pr-9">
+          <span className="font-serif text-[clamp(32px,4vw,40px)] leading-[1.05]">Let’s Build</span>
+          <span className="font-serif text-[clamp(26px,3.4vw,34px)] leading-[1.05] text-gold">Your Legacy Together</span>
           <span className="max-w-[300px] text-[13px] leading-[1.6] text-stone">
             Request a site visit, or ask paperwork and clearance questions directly to the owners’ team.
           </span>
@@ -31,7 +31,7 @@ export default function Footer() {
             </GoldPill>
           </div>
         </div>
-        <div className="flex flex-col justify-center gap-[18px] py-1 md:border-r md:border-cream/[0.18] md:px-9">
+        <div className="flex flex-col items-center justify-center gap-[18px] py-1 md:items-start md:border-r md:border-cream/[0.18] md:px-6 lg:px-9">
           <a href={PHONE_TEL} className="flex items-center gap-4 text-[15px] text-cream no-underline hover:text-gold">
             <Phone size={22} strokeWidth={1.3} className="text-gold" />
             {PHONE_DISPLAY}
@@ -40,7 +40,7 @@ export default function Footer() {
             <Mail size={22} strokeWidth={1.3} className="shrink-0 text-gold" />
             {EMAIL}
           </a>
-          <div className="flex items-center gap-4 text-[15px] leading-[1.45]">
+          <div className="flex items-center gap-4 text-left text-[15px] leading-[1.45]">
             <Pin size={22} strokeWidth={1.3} className="shrink-0 text-gold" />
             <span>
               Offices in Chittoor, Andhra Pradesh
@@ -49,8 +49,8 @@ export default function Footer() {
             </span>
           </div>
         </div>
-        <div className="flex flex-col items-center justify-center gap-[22px] py-1 md:pl-9">
-          <CompanyLogo height={150} />
+        <div className="flex flex-col items-center justify-center gap-[22px] py-1 md:pl-6 lg:pl-9">
+          <CompanyLogo className="h-[110px] lg:h-[150px]" />
           <Logo />
           <div className="flex gap-3">
             {SOCIAL.map((s) => (
@@ -68,7 +68,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="relative z-[4] mx-auto flex max-w-[1060px] flex-wrap justify-between gap-3 border-t border-cream/[0.14] pt-4 pb-5 text-[11px] text-stone">
+      <div className="relative z-[4] mx-auto flex max-w-[1060px] flex-wrap justify-center gap-3 border-t text-center md:justify-between md:text-left border-cream/[0.14] pt-4 pb-5 text-[11px] text-stone">
         <span>© 2026 Shri Gurukeshav Projects. All rights reserved. · Andhra Pradesh · Telangana · Karnataka · Tamil Nadu</span>
         <span className="flex gap-3.5">
           <a href="#home" className="text-mist no-underline">

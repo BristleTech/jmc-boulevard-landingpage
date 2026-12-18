@@ -33,18 +33,18 @@ function PlotSketch({ letter }: { letter: string }) {
 
 export default function Layouts() {
   return (
-    <section id="layouts" className="relative bg-cream px-6 pt-14 pb-16">
+    <section id="layouts" className="relative bg-cream px-5 pt-12 pb-14 sm:px-6 sm:pt-14 sm:pb-16">
       <div className="mx-auto flex max-w-[1100px] flex-col gap-9">
         <div className="flex flex-col items-center gap-3 text-center">
           <Eyebrow lead>OUR LAYOUTS</Eyebrow>
-          <h2 className="m-0 font-serif text-[clamp(40px,4.4vw,60px)] leading-[1.05] font-medium">
+          <h2 className="m-0 font-serif text-[clamp(32px,4.4vw,60px)] leading-[1.05] font-medium">
             Explore More Plotted Layouts
           </h2>
-          <p className="m-0 text-base leading-[1.6] text-muted">
+          <p className="m-0 text-[15px] leading-[1.6] text-muted sm:text-base">
             Discover other plotted layouts by Shri Gurukeshav Projects across Andhra Pradesh, Karnataka and Tamil Nadu.
           </p>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-[22px]">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-[22px]">
           {OTHER_LAYOUTS.map((l) => (
             <div
               key={l.letter}

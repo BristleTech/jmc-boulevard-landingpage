@@ -48,20 +48,20 @@ This writes a fully static site to `out/`. Upload the contents of `out/` as they
 ## Project structure
 
 ```
-app/            Root layout (fonts, metadata), page and global styles
-components/     One component per page section, plus shared UI and icons
-lib/data.ts     Site content and settings: phone, WhatsApp, email,
+src/app/        Root layout (fonts, metadata), page and global styles
+src/components/ One component per page section, plus shared UI and icons
+src/lib/data.ts Site content and settings: phone, WhatsApp, email,
                 video ID, image paths, navigation, plot data
 public/images/  Illustrations (SVG), site photos and the company logo
-scripts/        Post-processing for the static export
+scripts/        Next.js launcher and post-processing for the static export
 ```
 
 ## Editing content
 
-Most content lives in [lib/data.ts](lib/data.ts):
+Most content lives in [src/lib/data.ts](src/lib/data.ts):
 
 - **Contact details:** `PHONE_DISPLAY`, `PHONE_TEL`, `WHATSAPP_URL`, `EMAIL`
 - **Walkthrough video:** `VIDEO_ID` (a YouTube video ID)
 - **Images:** the paths to the photos, the layout plan and the logo, relative to `public/`
 
-The page title and description are set in [app/layout.tsx](app/layout.tsx).
+The page title and description are set in [src/app/layout.tsx](src/app/layout.tsx).

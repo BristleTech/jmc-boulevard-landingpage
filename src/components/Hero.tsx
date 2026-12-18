@@ -5,7 +5,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[540px] flex-col overflow-hidden text-cream"
+      className="relative flex min-h-[480px] flex-col overflow-hidden text-cream sm:min-h-[540px]"
       style={{ background: "linear-gradient(180deg, #17181B 0, #17181B calc(100% - 8px), #F5F0E8 calc(100% - 8px))" }}
     >
       {/* Background photo + left-to-right darkening */}
@@ -24,7 +24,7 @@ export default function Hero() {
       />
 
       {/* Decorative slide indicator */}
-      <div aria-hidden="true" className="absolute top-[150px] left-9 z-[4] flex flex-col items-center gap-3.5">
+      <div aria-hidden="true" className="absolute top-[150px] left-9 z-[4] hidden flex-col items-center gap-3.5 2xl:flex">
         <span className="h-[5px] w-[5px] rounded-full border border-cream/60" />
         <span className="h-[26px] w-px bg-cream/25" />
         <span className="h-1.5 w-1.5 rounded-full bg-cream" />
@@ -32,14 +32,14 @@ export default function Hero() {
         <span className="h-[5px] w-[5px] rounded-full border border-cream/60" />
       </div>
 
-      <div className="relative z-[4] mx-auto box-border flex w-full max-w-[1200px] grow flex-col justify-center gap-[18px] px-6 pt-10 pb-[110px]">
-        <h1 className="m-0 font-serif text-[clamp(46px,5.2vw,76px)] leading-[1.04] font-medium">
+      <div className="relative z-[4] mx-auto box-border flex w-full max-w-[1200px] grow flex-col justify-center gap-[18px] px-5 pt-10 pb-[90px] sm:px-6 sm:pb-[110px]">
+        <h1 className="m-0 font-serif text-[clamp(36px,7vw,76px)] leading-[1.04] font-medium">
           JMC Boulevard,
           <br />
           <span className="text-gold">Lakshmi Nagar</span>
         </h1>
         <div className="h-[1.5px] w-[60px] bg-gold" />
-        <p className="m-0 max-w-[440px] text-base leading-[1.6] text-mist">
+        <p className="m-0 max-w-[440px] text-[15px] leading-[1.6] text-mist sm:text-base">
           A Municipal-approved plotted layout in Chittoor by Shri Gurukeshav Projects, built on clear documentation,
           legal confidence and long-term location value.
         </p>

@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
-    "export": "node -e \"process.env.STATIC_EXPORT='1';const x=require('child_process').execSync;x('npx next build --webpack',{stdio:'inherit'});x('node scripts/relativize-export.mjs',{stdio:'inherit'})\"",
-    "start": "next start"
+    "dev": "node scripts/next.mjs dev --webpack",
+    "build": "node scripts/next.mjs build --webpack",
+    "export": "node -e \"process.env.STATIC_EXPORT='1';const x=require('child_process').execSync;x('node scripts/next.mjs build --webpack',{stdio:'inherit'});x('node scripts/relativize-export.mjs',{stdio:'inherit'})\"",
+    "start": "node scripts/next.mjs start"
   },
   "dependencies": {
     "next": "^16.5.3",

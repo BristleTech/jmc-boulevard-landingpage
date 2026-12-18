@@ -87,20 +87,20 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative bg-cream px-6 pt-2.5 pb-[120px]">
-      <div className="mx-auto flex max-w-[1180px] flex-wrap overflow-hidden rounded-[20px] bg-white shadow-[0_24px_60px_rgba(23,24,27,0.12)]">
+    <section id="contact" className="relative bg-cream px-4 pt-2.5 pb-20 sm:px-6 sm:pb-[120px]">
+      <div className="mx-auto flex max-w-[1180px] flex-wrap overflow-hidden rounded-2xl bg-white shadow sm:rounded-[20px]-[0_24px_60px_rgba(23,24,27,0.12)]">
         {/* Left: dark info panel */}
-        <div className="flex min-w-0 flex-[1_1_380px] flex-col bg-ink text-cream">
-          <div className="relative h-[220px] overflow-hidden">
+        <div className="flex min-w-0 flex-[1_1_380px] flex-col bg-ink text-cream max-sm:basis-full">
+          <div className="relative h-[180px] overflow-hidden sm:h-[220px]">
             <img src={PHOTO_GATE} alt="JMC Boulevard entrance gate" className="block h-full w-full object-cover" />
             <span className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(23,24,27,0) 40%, #17181B 100%)" }} />
-            <span className="absolute top-6 left-[30px] inline-flex items-center gap-2 rounded-full border border-gold/50 bg-ink/75 px-3.5 py-[7px] text-xs font-semibold text-gold">
+            <span className="absolute top-4 left-5 inline-flex sm:top-6 sm:left-[30px] items-center gap-2 rounded-full border border-gold/50 bg-ink/75 px-3.5 py-[7px] text-xs font-semibold text-gold">
               <span className="h-[7px] w-[7px] rounded-full bg-[#5FBF77]" />8 of 35 plots available
             </span>
           </div>
-          <div className="flex grow flex-col gap-[18px] px-[34px] pt-2 pb-[34px]">
+          <div className="flex grow flex-col gap-[18px] px-5 pt-2 pb-7 sm:px-[34px] sm:pb-[34px]">
             <p className="m-0 text-[11px] font-bold tracking-[0.28em] text-gold">BOOK A SITE VISIT</p>
-            <h2 className="m-0 font-serif text-[42px] leading-[1.05] font-medium">
+            <h2 className="m-0 font-serif text-[clamp(32px,5.5vw,42px)] leading-[1.05] font-medium">
               Begin Your Layout
               <br />
               <span className="text-gold">Journey Here</span>
@@ -141,12 +141,12 @@ export default function Contact() {
         </div>
 
         {/* Right: form / thank-you */}
-        <div className="box-border min-w-0 flex-[1.4_1_520px] px-11 py-10 max-sm:px-6">
+        <div className="box-border min-w-0 flex-[1.4_1_520px] px-5 py-8 sm:px-8 sm:py-10 lg:px-11 max-sm:basis-full">
           {!sent ? (
             <form onSubmit={onSubmit} className="flex flex-col gap-[22px]">
               <div className="flex flex-wrap items-end justify-between gap-2.5">
                 <span className="flex flex-col gap-1">
-                  <span className="font-serif text-[34px] leading-[1.05] font-semibold">Enquiry Form</span>
+                  <span className="font-serif text-[28px] leading-[1.05] font-semibold sm:text-[34px]">Enquiry Form</span>
                   <span className="text-[13px] text-muted">
                     Fields marked <Required /> are required
                   </span>
@@ -157,7 +157,7 @@ export default function Contact() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-4">
                 <label className={labelClass}>
                   <span>
                     Full name <Required />
@@ -225,11 +225,11 @@ export default function Contact() {
               </button>
             </form>
           ) : (
-            <div className="flex min-h-[560px] flex-col items-center justify-center gap-[18px] text-center" aria-live="polite">
+            <div className="flex min-h-[420px] flex-col items-center justify-center gap-[18px] text-center sm:min-h-[560px]" aria-live="polite">
               <span className="flex h-[84px] w-[84px] items-center justify-center rounded-full bg-ink text-gold shadow-[0_0_0_10px_#F6EEDF]">
                 <Check size={36} strokeWidth={2} />
               </span>
-              <span className="font-serif text-[40px] leading-[1.1] font-semibold">Thank you, {who || "there"}!</span>
+              <span className="font-serif text-[clamp(30px,5.5vw,40px)] leading-[1.1] font-semibold">Thank you, {who || "there"}!</span>
               <span className="max-w-[420px] text-[15px] leading-[1.7] text-muted">
                 Your site-visit request is in. Our relationship manager will call you within 24 hours to confirm.
               </span>

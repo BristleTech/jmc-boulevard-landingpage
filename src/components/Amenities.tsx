@@ -17,16 +17,16 @@ export default function Amenities() {
   const list = filter === "all" ? AMENITIES : AMENITIES.filter((a) => a.cat === filter);
 
   return (
-    <section id="amenities" className="relative bg-cream px-6 pt-[30px] pb-[70px]">
+    <section id="amenities" className="relative bg-cream px-5 pt-[30px] pb-[60px] sm:px-6 sm:pb-[70px]">
       <div className="mx-auto flex max-w-[1180px] flex-col gap-7">
         <div className="flex flex-col items-center gap-3 text-center">
           <Eyebrow lead trail>
             AMENITIES
           </Eyebrow>
-          <h2 className="m-0 font-serif text-[clamp(40px,4.4vw,60px)] leading-[1.05] font-medium">
+          <h2 className="m-0 font-serif text-[clamp(32px,4.4vw,60px)] leading-[1.05] font-medium">
             Thoughtfully Designed Layout Amenities
           </h2>
-          <p className="m-0 text-base leading-[1.6] text-muted">
+          <p className="m-0 text-[15px] leading-[1.6] text-muted sm:text-base">
             Built with the approvals, safeguards and utility infrastructure a growing family needs.
           </p>
         </div>
@@ -46,7 +46,7 @@ export default function Amenities() {
                     setFilter(t.id);
                     rowRef.current?.scrollTo({ left: 0 });
                   }}
-                  className={`min-h-11 cursor-pointer rounded-full border border-tan px-5 font-sans text-sm font-semibold ${
+                  className={`min-h-11 cursor-pointer rounded-full border border-tan px-4 font-sans text-sm sm:px-5 font-semibold ${
                     on ? "bg-ink text-cream" : "bg-transparent text-dark"
                   }`}
                 >
@@ -56,7 +56,7 @@ export default function Amenities() {
             })}
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-[13px] text-muted">Scroll for more</span>
+            <span className="hidden text-[13px] text-muted sm:inline">Scroll for more</span>
             <ScrollButtons label="amenities" onLeft={() => scrollRow(rowRef.current, -1)} onRight={() => scrollRow(rowRef.current, 1)} />
           </div>
         </div>
@@ -87,15 +87,15 @@ export default function Amenities() {
                   <span className="h-1.5 w-1.5 rounded-full bg-gold" />
                   {a.label}
                 </span>
-                <span className="font-serif text-[28px] leading-[1.1] font-medium">{a.title}</span>
+                <span className="font-serif text-[24px] leading-[1.1] font-medium sm:text-[28px]">{a.title}</span>
                 <span className="text-sm leading-[1.65] text-muted">{a.desc}</span>
               </span>
             </button>
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-7 rounded-[10px] bg-ink px-[30px] py-6 text-cream">
-          <div className="flex flex-wrap gap-[34px]">
+        <div className="flex flex-wrap items-center gap-7 rounded-[10px] bg-ink px-5 py-6 text-cream sm:px-[30px]">
+          <div className="flex flex-wrap gap-6 sm:gap-[34px]">
             {[
               ["35", "Total plots"],
               ["8", "Available now"],
@@ -107,7 +107,7 @@ export default function Amenities() {
               </span>
             ))}
           </div>
-          <div className="flex flex-[1_1_360px] flex-wrap justify-end gap-2">
+          <div className="flex flex-[1_1_360px] flex-wrap justify-start gap-2 lg:justify-end">
             {BADGES.map((b) => (
               <span
                 key={b}
